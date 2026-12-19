@@ -124,6 +124,7 @@ const btn=(t,f,c='btn')=>'<button type="button" class="'+c+'" onclick="'+f+'">'+
 function toast(t){clearTimeout(timer);$('toast').hidden=false;$('toast').textContent=t;timer=setTimeout(()=>$('toast').hidden=true,3600)}
 audio.volume=.38;$('play').onclick=async()=>{if(!audio.paused)return audio.pause();try{await audio.play()}catch{toast('이 브라우저에서 음악을 재생할 수 없어요.')}}
 audio.onplay=audio.onpause=()=>{$('play').classList.toggle('play',!audio.paused);$('play').firstElementChild.textContent=audio.paused?'▶':'Ⅱ'}
+{const events=['pointerup','click','keydown'],start=e=>{if(e.target.closest&&e.target.closest('#play'))return;audio.play().catch(()=>{})};events.forEach(n=>document.addEventListener(n,start,true));audio.addEventListener('play',()=>events.forEach(n=>document.removeEventListener(n,start,true)),{once:true})}
 function pop(title,body,back=''){modal.innerHTML='<div class="bar spread"><div class="row">'+(back?btn('←',back):'')+tag(title)+'</div>'+btn('×','modal.close()','close')+'</div>'+body;if(!modal.open)modal.showModal();modal.scrollTop=0}
 function go(n){page=n;modal.close();draw();scrollTo(0,0)}
 function toggle(){edit=!edit;draw()}
